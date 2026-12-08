@@ -9,7 +9,7 @@ and general crop care — all in their own language, by typing or speaking.
 ## Project layout
 
 ```
-agri_chatbot/
+AgriBot/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py            # FastAPI app + routes
