@@ -1,5 +1,5 @@
 # AgriBot — AI-Powered Agricultural Assistant
-🔗 **[Try the live app](https://agribot-dzdf.onrender.com/)**
+🔗 **[Try the live app](https://agribot-nykq.onrender.com/)**
 
 
 AgriBot is a voice-enabled, multilingual chatbot built to help Indian farmers get
