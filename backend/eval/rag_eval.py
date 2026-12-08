@@ -10,7 +10,7 @@ simple but legitimate "did the model surface the right grounded fact"
 check — not a fuzzy/semantic eval, so the resulting number is defensible:
 it's exactly "N/M answers contained the expected key fact".
 
-With --judge, a second model (Llama-3.3-70B on Groq, separate from the
+With --judge, a second model (GPT-OSS-120B on Groq, larger than the 20B
 generator) acts as an LLM judge: it splits each schemes answer into claims and
 checks each against the retrieved contexts the endpoint returns, giving a
 faithfulness rate (supported claims / all claims) and answer relevance.
@@ -31,7 +31,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 # A separate, larger model grades the answers, so the judge is not the generator.
-JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "llama-3.3-70b-versatile")
+JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "openai/gpt-oss-120b")
 
 # Re-open stdout as UTF-8 so LLM output (narrow no-break spaces, em dashes,
 # etc.) doesn't crash on Windows' default cp1252 console encoding.

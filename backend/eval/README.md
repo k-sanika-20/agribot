@@ -34,12 +34,17 @@ python eval/rag_eval.py            # keyword grounding check
 python eval/rag_eval.py --judge    # + LLM-as-judge faithfulness and relevance
 ```
 
-With `--judge`, Llama-3.3-70B (a different model from the generator) splits
+With `--judge`, GPT-OSS-120B (a larger model than the 20B generator) splits
 each schemes answer into claims and checks every claim against the retrieved
 contexts the endpoint now returns, reporting the share of supported claims.
 
 **Result (2026-09-11, 12 questions):** 12/12 = 100% grounding accuracy,
 9.2s average response latency (includes the Groq LLM call + retrieval).
+
+**Result (2026-12-08, `--judge`):** 12/12 grounding, 7.4s average latency;
+faithfulness 28/31 claims supported (90.3%), 6/8 scheme answers fully grounded,
+8/8 relevant. The unsupported claims were how-to steps for e-NAM and a remark
+on Soil Health Cards that the model added beyond the retrieved text.
 
 This is a small sample — good enough to demonstrate the eval methodology
 and catch regressions, not a statistically rigorous benchmark. Extend

@@ -121,8 +121,8 @@ Measured, not guessed — details and commands in [`backend/eval/README.md`](bac
 | Offline suite (CI gate): language ID, 12 languages | 24 | 24/24 |
 | Offline suite (CI gate): intent routing | 22 | 22/22 (20 keyword-routed, 2 deferred to the LLM) |
 | Offline suite (CI gate): scheme retrieval Hit@3 / MRR | 20 paraphrased questions | 100% / 1.00 |
-| RAG grounding: answer contains the key fact | 12 | 12/12, 9.2 s average latency |
-| LLM-as-judge faithfulness (Llama-3.3-70B vs retrieved contexts) | 8 scheme answers | `python eval/rag_eval.py --judge` |
+| RAG grounding: answer contains the key fact | 12 | 12/12, 7.4 s average latency |
+| LLM-as-judge faithfulness (GPT-OSS-120B vs retrieved contexts) | 8 scheme answers, 31 claims | 90.3% of claims supported, 6/8 fully grounded, 8/8 relevant |
 
 GitHub Actions runs the offline suite and a Docker build on every push.
 
